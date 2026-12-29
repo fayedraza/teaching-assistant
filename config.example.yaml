@@ -1,0 +1,32 @@
+assignment_id: hw1-sorting
+rubric: rubrics/example.yaml
+
+source:
+  # "monorepo": one repo, one directory per student under `submissions_dir`
+  # "classroom": one repo per student in `org`, matched by `repo_prefix`
+  type: monorepo
+  repo_url: https://github.com/example-course/hw1-submissions
+  branch: main
+  submissions_dir: submissions
+  # type: classroom
+  # org: example-course
+  # repo_prefix: hw1-
+  token_env: GITHUB_TOKEN
+  workdir: .ta_cache/repos
+
+files:
+  include: ["**/*.py", "**/*.md", "**/*.txt"]
+  exclude: ["**/.git/**", "**/__pycache__/**", "**/venv/**", "**/node_modules/**"]
+  max_file_bytes: 100000
+  max_total_bytes: 400000
+
+llm:
+  provider: anthropic        # anthropic | openai
+  model: claude-sonnet-4-5   # any model the configured provider supports
+  api_key_env: ANTHROPIC_API_KEY
+  temperature: 0
+
+store:
+  path: .ta_cache/grades.sqlite
+
+reviewer: professor

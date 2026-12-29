@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ta-agent"
+version = "0.1.0"
+description = "AI teaching assistant that grades GitHub submissions against a rubric, with professor review"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.0",
+    "PyGithub>=2.1",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.30"]
+openai = ["openai>=1.30"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+ta = "ta_agent.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ta_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,41 @@
+id: hw1-sorting
+version: 1
+title: "Homework 1 — Sorting Algorithms"
+description: "Implement merge sort and quicksort in Python with tests."
+grading_instructions: |
+  Grade only what is present in the submission. Cite file paths and line ranges
+  as evidence for every score. Penalize missing tests only under the "testing"
+  criterion. Do not award points for code that is commented out.
+
+criteria:
+  - id: correctness
+    name: Correctness
+    description: Both algorithms produce correctly sorted output, including edge cases (empty, duplicates, already sorted).
+    max_points: 40
+    levels:
+      - { label: Excellent, points: 40, descriptor: "Both correct on all edge cases." }
+      - { label: Good,      points: 30, descriptor: "Both correct; minor edge-case failures." }
+      - { label: Partial,   points: 15, descriptor: "Only one algorithm correct, or major edge-case failures." }
+      - { label: Missing,   points: 0,  descriptor: "Neither algorithm works or is present." }
+
+  - id: complexity
+    name: Algorithmic complexity
+    description: Implementations achieve expected time complexity (O(n log n) average) and the README explains it.
+    max_points: 20
+    granularity: 1
+
+  - id: testing
+    name: Testing
+    description: Unit tests cover normal and edge cases and are runnable with pytest.
+    max_points: 20
+    granularity: 1
+
+  - id: code_quality
+    name: Code quality
+    description: Readable naming, structure, docstrings, no dead code.
+    max_points: 20
+    levels:
+      - { label: Excellent, points: 20, descriptor: "Clean, idiomatic, well documented." }
+      - { label: Adequate,  points: 12, descriptor: "Understandable with some issues." }
+      - { label: Poor,      points: 5,  descriptor: "Hard to read or poorly organized." }
+      - { label: Missing,   points: 0,  descriptor: "No meaningful code." }
